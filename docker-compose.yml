@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  # 1. Frontend Hizmeti (React + Vite)
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+  # 2. Backend Hizmeti (FastAPI + RAG)
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    environment:
+      # Linux/Mac için "http://host.docker.internal:11434"
+      # Windows için bazen sadece "http://host.docker.internal:11434" yeterlidir.
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    networks:
+      - app-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # Container -> Host erişimi için şart
+
+networks:
+  app-network:
+    driver: bridge

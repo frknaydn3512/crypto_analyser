@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+requests
+pandas
+pandas_ta
+langchain
+langchain-community
+chromadb
+ollama
+sentence-transformers
+python-dotenv
